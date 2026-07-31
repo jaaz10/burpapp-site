@@ -49,6 +49,11 @@
             margin-bottom: 16px;
             font-size: 15px;
         }
+        ul {
+            margin: 0 0 16px 20px;
+            font-size: 15px;
+        }
+        li { margin-bottom: 8px; }
         a { color: #A3E635; text-decoration: none; }
         a:hover { text-decoration: underline; }
         footer {
@@ -69,32 +74,52 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: July 2026</p>
-        <p class="intro">Nobody enjoys legal documents at 3am. So here's the short version: we don't collect your data. At all. Now here's the long version for the lawyers.</p>
+        <p class="updated">Last updated: July 31, 2026</p>
+        <p class="intro">Nobody enjoys legal documents at 3am. Short version: Burp keeps your logs on your phone by default. Optional co-parent sync shares encrypted updates with your partner’s phone — we can’t read them. Here’s the longer version.</p>
 
         <h2>What Data We Collect</h2>
-        <p>None. Zero. Burp stores everything — feeds, diapers, sleep logs, milestones — directly on your device. We have no servers. We can't see your data. We don't want to.</p>
+        <p>By default: none. Burp stores feeds, diapers, sleep, milestones, and other logs in a local database on your device. There is no Burp account, and we do not run analytics on your usage.</p>
+        <p>If you turn on <strong>Co-parent sync</strong>, Burp sends end-to-end encrypted sync packets to a blind relay so the other parent’s phone can receive updates. Those packets contain care-log updates (feeds, diapers, sleep, and similar entries) encrypted on your device before they leave the phone. We cannot read the contents. The relay only stores opaque ciphertext plus a random vault ID used for routing.</p>
 
-        <h2>iCloud Sync</h2>
-        <p>If your device backs up to iCloud, your Burp data goes with it. That's between you and Apple. We have no access to your iCloud account or backups.</p>
+        <h2>Co-Parent Sync</h2>
+        <p>Co-parent sync is optional. You enable it in Settings by creating or scanning an invite (QR code or pasteable code). That invite includes a vault ID and an encryption key that stays on your phones — not with us as a readable key for your baby data.</p>
+        <ul>
+            <li>No email or account is required to pair.</li>
+            <li>Encryption keys are stored in on-device secure storage on each linked phone.</li>
+            <li>The relay (hosted on Cloudflare Workers + KV) cannot decrypt your logs.</li>
+            <li>You can unlink anytime in Settings → Co-parent sync. Unlinking can also wipe the vault on the relay.</li>
+        </ul>
+        <p>If you never enable co-parent sync, care logs do not leave your device through Burp (aside from your own device backups, described below).</p>
+
+        <h2>iCloud Sync / Device Backups</h2>
+        <p>If your device backs up to iCloud or another backup service, your Burp data may go with that backup. That’s between you and Apple (or your backup provider). We have no access to your iCloud account or backups.</p>
 
         <h2>In-App Purchases</h2>
-        <p>Burp offers one optional purchase (white noise sounds). The transaction is handled entirely by Apple through the App Store. We don't store your payment info, credit card, or purchase history on any server.</p>
+        <p>Burp offers one optional purchase (Burp Pro — additional white noise sounds and a sleep timer). The transaction is handled entirely by Apple through the App Store. We don’t store your payment info, credit card, or purchase history on any Burp server.</p>
+
+        <h2>Camera</h2>
+        <p>Burp may request camera access only to scan a co-parent invite QR code. Camera frames are processed on your device for that purpose and are not uploaded as photos or video to our servers.</p>
 
         <h2>Analytics &amp; Tracking</h2>
-        <p>There are no analytics SDKs in this app. No Firebase. No Mixpanel. No ad trackers. No cookies. Nothing phones home. Your usage is your business.</p>
+        <p>There are no analytics SDKs in this app. No Firebase. No Mixpanel. No ad trackers. No advertising identifier collection. We do not track you across other companies’ apps or websites.</p>
 
         <h2>Children's Privacy</h2>
-        <p>Burp is a tool for parents. While you log information about your baby, that data never leaves your device. We don't collect, store, or transmit any information about children. Period.</p>
+        <p>Burp is a tool for parents and caregivers. You may log information about your child (feeding, sleep, growth, illness, and similar). That information stays on your device unless you enable co-parent sync, in which case encrypted copies may be shared with a co-parent you invite. We do not sell children’s data, show ads against it, or use it for profiling.</p>
 
         <h2>Third-Party Services</h2>
-        <p>The only third-party service Burp interacts with is Apple's In-App Purchase system (StoreKit) and your device's own iCloud backup. That's it. No other SDKs, services, or integrations.</p>
+        <p>Depending on how you use Burp, it may interact with:</p>
+        <ul>
+            <li><strong>Apple StoreKit</strong> — for optional In-App Purchases.</li>
+            <li><strong>Apple iCloud / device backup</strong> — if you back up your phone.</li>
+            <li><strong>Cloudflare</strong> — only if co-parent sync is enabled, as a blind encrypted relay. Cloudflare hosts infrastructure; Burp does not provide Cloudflare a decryption key for your logs.</li>
+        </ul>
+        <p>No other analytics, ads, or social SDKs are included.</p>
 
         <h2>Data Deletion</h2>
-        <p>Delete the app and the data goes with it. There's nothing on our end to delete because there's nothing on our end. You can also reset all data from within the app via Settings.</p>
+        <p>Delete the app to remove local Burp data from that device. You can also reset all data from Settings. If you used co-parent sync, unlink in Settings → Co-parent sync (and choose to wipe the relay vault when available) so encrypted packets are removed from the relay. Your co-parent’s phone keeps its own local copy until they delete or reset it.</p>
 
         <h2>Changes to This Policy</h2>
-        <p>If we ever change this policy, we'll update this page and the date above. But honestly, "we don't collect your data" is a pretty stable policy.</p>
+        <p>If we change this policy, we’ll update this page and the date above.</p>
 
         <h2>Contact</h2>
         <p>Questions? Email us at <a href="mailto:support@burpapp.com">support@burpapp.com</a></p>
